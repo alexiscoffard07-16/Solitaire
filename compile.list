@@ -1,4 +1,7 @@
-./controleur/Controleur.java
-
-./ihm/FrameJeu.java
-./ihm/PanelAccueil.java
+./metier/Carte.java
+./metier/Colonne.java
+./metier/Famille.java
+./metier/Pile.java
+./metier/Pioche.java
+./metier/Solitaire.java
+./metier/TestTerminal.java
