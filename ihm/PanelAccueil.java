@@ -103,7 +103,7 @@ public class PanelAccueil extends JPanel implements ActionListener
 
         this.imgBordureInfDroit = new ImageIcon("./images/logos/bord-inf-droit.png");
         this.imgEventail = new ImageIcon("./images/logos/eventail-cartes.png");
-        this.imgPioche  = new ImageIcon("./images/logos/pioche.png");
+        this.imgPioche  = new ImageIcon("./images/logos/pioche_accueil.png");
         this.imgBordureSupGauche = new ImageIcon("./images/logos/bord-sup-gauche.png");
         this.imgBordureSupDroit  = new ImageIcon("./images/logos/bord-sup-droit.png");
         this.imgFiligrane = new ImageIcon("./images/logos/filigrane-symboles.png");
