@@ -1,2 +1,2 @@
 #!/bin/bash
-javac -d bin @compile.list && java -cp bin controleur.Controleur
+javac -d bin @compile.list && java -cp bin metier.TestTerminal
