@@ -5,3 +5,9 @@
 ./metier/Pioche.java
 ./metier/Solitaire.java
 ./metier/TestTerminal.java
+
+./controleur/Controleur.java
+
+./ihm/FrameJeu.java
+./ihm/PanelAccueil.java
+./ihm/PanelJeu.java
