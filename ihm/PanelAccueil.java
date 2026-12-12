@@ -61,13 +61,13 @@ public class PanelAccueil extends JPanel implements ActionListener
     }
 
     @Override
-    public void actionPerformed ( ActionEvent e )
-	{
-        /*if (e.getSource() == this.btnJouer)
+    public void actionPerformed(ActionEvent e)
+    {
+        if (e.getSource() == this.btnJouer)
         {
-            this.frame.creerPanelChoixDiff();
+            this.frame.creerPanelJeu();
             this.frame.setPnl(this.frame.getPnl(this.indice + 1));
-        }*/
+        }
 
         if (e.getSource() == this.btnQuitter)
         {

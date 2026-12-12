@@ -7,28 +7,27 @@ import javax.swing.*;
 public class FrameJeu extends JFrame
 {
     private Controleur ctrl;
-    
-    private JPanel   panelActif;
-    private JPanel[] tabPanel;
-    
-    public FrameJeu (Controleur ctrl)
-	{
-		this.ctrl = ctrl;
-		this.setTitle("Fubuki");
-		this.setSize(800, 800);
-		this.setLayout(new BorderLayout());
+    private JPanel     panelActif;
+    private JPanel[]   tabPanel;
 
-        ImageIcon icone = new ImageIcon("./images/icones/fubuki.png");
+    public FrameJeu(Controleur ctrl)
+    {
+        this.ctrl = ctrl;
+        this.setTitle("Solitaire");
+        this.setSize(1280, 800);
+        this.setLayout(new BorderLayout());
+
+        ImageIcon icone = new ImageIcon("./images/logos/Solitaire.png");
         this.setIconImage(icone.getImage());
 
-        this.tabPanel = new JPanel[4];
+        this.tabPanel    = new JPanel[2];
         this.tabPanel[0] = new PanelAccueil(ctrl, this, 0);
-        
-        this.panelActif = this.tabPanel[0];
 
+        this.panelActif = this.tabPanel[0];
         this.add(this.panelActif, BorderLayout.CENTER);
 
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        this.setExtendedState(JFrame.MAXIMIZED_BOTH);
         this.setVisible(true);
     }
 
@@ -36,52 +35,38 @@ public class FrameJeu extends JFrame
     /*            Getters            */
     /*-------------------------------*/
 
-    //public JPanel getPnl(int indice) {return this.tabPanel[indice];}
+    public JPanel getPnl(int indice)
+    {
+        return this.tabPanel[indice];
+    }
 
     /*-------------------------------*/
     /*            Setters            */
     /*-------------------------------*/
-    
-    // Méthode permettant de changer de panel sur l'écran
-	/*public void setPnl(JPanel pnl)
-	{
-		this.remove(this.panelActif);  // On enlève le panel de la Frame
-		this.panelActif = pnl;         // Le panelActif devient le nouveau panel passé en paramètre
-		this.add(this.panelActif);     // Le nouveau panelActif est ajouté à la Frame
 
-        // On actualise
-		this.repaint();
-		this.revalidate();
-	}
+    public void setPnl(JPanel pnl)
+    {
+        this.remove(this.panelActif);
+        this.panelActif = pnl;
+        this.add(this.panelActif, BorderLayout.CENTER);
+
+        this.revalidate();
+        this.repaint();
+    }
 
     /*-------------------------------*/
     /*      Méthodes utilitaires     */
     /*-------------------------------*/
 
-    /*public void creerPanelChoixDiff()   { this.tabPanel[1] = new PanelChoixDiff     (ctrl , this, 1); }
-    public void creerPanelJeu()         { this.tabPanel[2] = new PanelJeu           (ctrl , this, 2); }
-    
-    public void afficherPanelResultat(boolean estVictoire)
+    public void creerPanelJeu()
     {
-        this.tabPanel[3] = new PanelResultat(ctrl, this, 3, estVictoire);
-        this.setPnl(this.tabPanel[3]);
+        this.tabPanel[1] = new PanelJeu(this.ctrl, this, 1);
     }
 
-    public void restartJeu() 
-    { 
-        PanelJeu pnlJeu = (PanelJeu) this.tabPanel[2];
-        pnlJeu.restart(); 
-    }*/
-
-    // Permet de créer une image à partir d'un chemin et de la redimensionner
-    public Image creerImages (String chemin, int longueur, int largeur)
+    public Image creerImages(String chemin, int longueur, int largeur)
     {
-        ImageIcon   imgOriginale;
-        Image       imgRedimensionnee;
-
-        imgOriginale        = new ImageIcon(chemin);
-        imgRedimensionnee   = imgOriginale.getImage().getScaledInstance(longueur, largeur, Image.SCALE_SMOOTH);
-		
+        ImageIcon imgOriginale      = new ImageIcon(chemin);
+        Image     imgRedimensionnee = imgOriginale.getImage().getScaledInstance(longueur, largeur, Image.SCALE_SMOOTH);
         return imgRedimensionnee;
     }
 }
