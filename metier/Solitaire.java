@@ -93,18 +93,18 @@ public class Solitaire
         return true ;
     }
 
-    public boolean defausseVersColonne ( int indexColonne )
+    public boolean defausseVersColonne ( int indiceColonne )
     {
-        if (!this.estColonneValide(indexColonne))
+        if (!this.estColonneValide(indiceColonne))
             return false;
         
         Carte c = this.defausse.depiler() ;
 
         if (c == null) return false;
 
-        if ( this.colonnes[indexColonne].peutPoser(c) )
+        if ( this.colonnes[indiceColonne].peutPoser(c) )
         {
-            this.colonnes[indexColonne].empiler(c) ;
+            this.colonnes[indiceColonne].empiler(c) ;
             return true ;
         }
         else
@@ -114,18 +114,18 @@ public class Solitaire
         }
     }
 
-    public boolean defausseVersFamille ( int indexFamille )
+    public boolean defausseVersFamille ( int indiceFamille )
     {
-        if (!this.estFamilleValide(indexFamille))
+        if (!this.estFamilleValide(indiceFamille))
             return false;
 
         Carte c = this.defausse.depiler() ;
 
         if (c == null) return false;
 
-        if ( this.familles[indexFamille].peutPoser(c) )
+        if ( this.familles[indiceFamille].peutPoser(c) )
         {
-            this.familles[indexFamille].empiler(c) ;
+            this.familles[indiceFamille].empiler(c) ;
             return true ;
         }
         else
@@ -194,13 +194,13 @@ public class Solitaire
         }
     }
 
-    private boolean estColonneValide(int index)
+    private boolean estColonneValide(int indice)
     {
-        return index >= 0 && index < this.colonnes.length;
+        return indice >= 0 && indice < this.colonnes.length;
     }
 
-    private boolean estFamilleValide(int index)
+    private boolean estFamilleValide(int indice)
     {
-        return index >= 0 && index < this.familles.length;
+        return indice >= 0 && indice < this.familles.length;
     }
 }
